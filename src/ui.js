@@ -122,6 +122,23 @@ function createOptionsPanel() {
   elmHeading.textContent = 'webOS YouTube Extended';
   elmContainer.appendChild(elmHeading);
 
+  // Button so Audio-Only mode can be toggled without a blue color button
+  // (e.g. newer Magic Remotes that lack color buttons).
+  const elmAudioOnly = document.createElement('button');
+  elmAudioOnly.className = 'ytaf-ui-button';
+  elmAudioOnly.textContent = 'Toggle Audio-Only mode';
+  elmAudioOnly.addEventListener('click', () => {
+    showOptionsPanel(false);
+    initAudioOnlyToggle();
+  });
+  elmContainer.appendChild(elmAudioOnly);
+
+  const elmHint = document.createElement('small');
+  elmHint.className = 'ytaf-ui-hint';
+  elmHint.textContent =
+    'Open this screen with [GREEN] or by pressing UP, UP, DOWN, DOWN quickly. Press BACK to close.';
+  elmContainer.appendChild(elmHint);
+
   elmContainer.appendChild(createConfigCheckbox('enableAdBlock'));
   elmContainer.appendChild(createConfigCheckbox('upgradeThumbnails'));
   elmContainer.appendChild(createConfigCheckbox('hideLogo'));
@@ -186,6 +203,43 @@ function showOptionsPanel(visible) {
 
 window.ytaf_showOptionsPanel = showOptionsPanel;
 
+/**
+ * Arrow-key sequence that opens the options panel. This makes the panel
+ * reachable on remotes without color buttons (e.g. newer LG Magic Remotes
+ * shipped with webOS 25/26 TVs).
+ */
+const PANEL_KEY_SEQUENCE = [38, 38, 40, 40]; // Up, Up, Down, Down
+const PANEL_KEY_SEQUENCE_TIMEOUT_MS = 1500;
+let keySequenceIndex = 0;
+let keySequenceLastTime = 0;
+
+/**
+ * Track arrow key presses and return true once the full sequence is entered.
+ * @param {KeyboardEvent} evt
+ * @returns {boolean}
+ */
+function checkPanelKeySequence(evt) {
+  if (evt.type !== 'keydown' || evt.repeat) return false;
+
+  const now = Date.now();
+  if (now - keySequenceLastTime > PANEL_KEY_SEQUENCE_TIMEOUT_MS) {
+    keySequenceIndex = 0;
+  }
+  keySequenceLastTime = now;
+
+  if (evt.keyCode === PANEL_KEY_SEQUENCE[keySequenceIndex]) {
+    keySequenceIndex++;
+  } else {
+    keySequenceIndex = evt.keyCode === PANEL_KEY_SEQUENCE[0] ? 1 : 0;
+  }
+
+  if (keySequenceIndex === PANEL_KEY_SEQUENCE.length) {
+    keySequenceIndex = 0;
+    return true;
+  }
+  return false;
+}
+
 const eventHandler = (evt) => {
   console.debug(
     'Key event:',
@@ -194,6 +248,15 @@ const eventHandler = (evt) => {
     evt.keyCode,
     evt.defaultPrevented
   );
+
+  if (!optionsPanelVisible && checkPanelKeySequence(evt)) {
+    console.debug('Key sequence entered, showing options panel!');
+
+    evt.preventDefault();
+    evt.stopPropagation();
+    showOptionsPanel(true);
+    return false;
+  }
 
   if (getKeyColor(evt.charCode) === 'green') {
     console.debug('Taking over!');
@@ -354,7 +417,8 @@ async function initAudioOnlyToggle() {
     if (overlay) return;
 
     overlay = Object.assign(document.createElement('div'), {
-      textContent: 'Audio-Only Mode Enabled - Press [BLUE] to toggle',
+      textContent:
+        'Audio-Only Mode Enabled - Press [BLUE] or use the YTAF config screen to toggle',
       className: YTAF_OVERLAY_CLASS
     });
     root.prepend(overlay);
@@ -378,8 +442,8 @@ initHideLogo();
 
 setTimeout(() => {
   showNotification(
-    'Press [GREEN] to open YTAF configuration screen',
-    2000,
+    'Press [GREEN] or UP, UP, DOWN, DOWN to open YTAF configuration screen',
+    4000,
     'green'
   );
 });
