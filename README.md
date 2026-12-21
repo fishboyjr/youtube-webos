@@ -24,7 +24,7 @@
 - [SponsorBlock](https://sponsor.ajay.app/) Integration
 - [Autostart Support](#autostart)
 - Force Highest Video Quality
-- Audio-Only Mode (🟦 Blue button on remote)
+- Audio-Only Mode (🟦 Blue button on remote, or the button on the configuration screen)
 - Full Animation Support
 - Shorts Removal
 - Higher-Quality Thumbnails
@@ -35,6 +35,10 @@
 
 > [!NOTE]
 > Press the 🟩 **Green** button on your remote to access the configuration screen.
+>
+> **Remote without color buttons?** (e.g. newer LG Magic Remotes on webOS 25/26)
+> Quickly press **Up, Up, Down, Down** on the arrow keys to open the configuration screen.
+> Audio-Only mode can be toggled from a button at the top of that screen. Press **Back** to close it.
 
 ---
 
