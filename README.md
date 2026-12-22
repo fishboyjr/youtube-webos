@@ -24,7 +24,7 @@
 - [SponsorBlock](https://sponsor.ajay.app/) Integration
 - [Autostart Support](#autostart)
 - Force Highest Video Quality
-- Audio-Only Mode (🟦 Blue button on remote, or the button on the configuration screen)
+- Audio-Only Mode (toggle from the configuration screen)
 - Full Animation Support
 - Shorts Removal
 - Higher-Quality Thumbnails
@@ -34,11 +34,19 @@
 - Bypass account selector screen
 
 > [!NOTE]
-> Press the 🟩 **Green** button on your remote to access the configuration screen.
->
-> **Remote without color buttons?** (e.g. newer LG Magic Remotes on webOS 25/26)
-> Quickly press **Up, Up, Down, Down** on the arrow keys to open the configuration screen.
-> Audio-Only mode can be toggled from a button at the top of that screen. Press **Back** to close it.
+> Quickly press **Up, Up, Down, Down** on your remote's arrow keys to open the configuration screen.
+> Press **Back** to close it.
+
+---
+
+## Changes in This Fork
+
+This fork works with remotes that have no color buttons, such as newer LG Magic Remotes on webOS 25 and webOS 26.
+
+- The configuration screen opens with **Up, Up, Down, Down**.
+- A **Toggle Audio-Only mode** button sits at the top of the configuration screen.
+- The configuration screen shows a short hint on how to open and close it, and scrolls if its options don't fit.
+- webOS 25 is listed as a build target. It should also run on webOS 26.
 
 ---
 
